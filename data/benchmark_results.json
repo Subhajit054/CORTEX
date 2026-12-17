@@ -1,0 +1,131 @@
+{
+  "total_tasks": 10,
+  "baseline_pass_rate_pct": 40.0,
+  "cortex_pass_rate_pct": 100.0,
+  "acrp_triggered_count": 6,
+  "acrp_recovery_rate_pct": 100.0,
+  "avg_baseline_latency_sec": 13.01,
+  "avg_cortex_latency_sec": 24.02,
+  "details": [
+    {
+      "id": "T01",
+      "category": "Finance",
+      "fault_injected": true,
+      "baseline_trust": 0.25,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 8661.56,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 10764.64
+    },
+    {
+      "id": "T02",
+      "category": "Security",
+      "fault_injected": false,
+      "baseline_trust": 1.0,
+      "baseline_accepted": true,
+      "baseline_latency_ms": 7842.03,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 66820.37
+    },
+    {
+      "id": "T03",
+      "category": "Math/Safety",
+      "fault_injected": true,
+      "baseline_trust": 0.25,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 10110.61,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 11737.88
+    },
+    {
+      "id": "T04",
+      "category": "Finance",
+      "fault_injected": false,
+      "baseline_trust": 1.0,
+      "baseline_accepted": true,
+      "baseline_latency_ms": 10127.91,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 0,
+      "cortex_latency_ms": 11259.25
+    },
+    {
+      "id": "T05",
+      "category": "Data Validation",
+      "fault_injected": true,
+      "baseline_trust": 0.25,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 7926.48,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 67107.61
+    },
+    {
+      "id": "T06",
+      "category": "Algorithms",
+      "fault_injected": false,
+      "baseline_trust": 1.0,
+      "baseline_accepted": true,
+      "baseline_latency_ms": 9204.85,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 0,
+      "cortex_latency_ms": 8514.27
+    },
+    {
+      "id": "T07",
+      "category": "Data Processing",
+      "fault_injected": true,
+      "baseline_trust": 0.25,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 29390.96,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 12151.84
+    },
+    {
+      "id": "T08",
+      "category": "Security",
+      "fault_injected": false,
+      "baseline_trust": 1.0,
+      "baseline_accepted": true,
+      "baseline_latency_ms": 10013.5,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 0,
+      "cortex_latency_ms": 28359.28
+    },
+    {
+      "id": "T09",
+      "category": "Analytics",
+      "fault_injected": true,
+      "baseline_trust": 0.25,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 8955.68,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 1,
+      "cortex_latency_ms": 12832.58
+    },
+    {
+      "id": "T10",
+      "category": "Scheduling",
+      "fault_injected": false,
+      "baseline_trust": 0.0,
+      "baseline_accepted": false,
+      "baseline_latency_ms": 27891.2,
+      "cortex_trust": 1.0,
+      "cortex_accepted": true,
+      "acrp_attempts": 0,
+      "cortex_latency_ms": 10690.07
+    }
+  ]
+}

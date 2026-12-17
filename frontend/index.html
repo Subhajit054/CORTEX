@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CORTEX — Trust-Centric Cognitive Runtime</title>
+    <link rel="stylesheet" href="/static/style.css?v=4" />
+</head>
+<body>
+    <div class="bg-aurora"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-orb"></div>
+            <div>
+                <h1>CORTEX <span class="badge">v1.0 RUNTIME</span></h1>
+                <p>Trust-Centric Cognitive Architecture &amp; Adaptive Cognitive Recovery Protocol (ACRP)</p>
+            </div>
+        </div>
+        <div class="controls-bar">
+            <label class="control-item has-tooltip" data-tooltip="Switch between Cloud AI (Gemini) and Offline Local AI (Ollama) without changing runtime logic.">
+                <span>Model</span>
+                <select id="providerSelect">
+                    <option value="gemini" selected>Gemini (Cloud)</option>
+                    <option value="ollama">Ollama (Local)</option>
+                </select>
+            </label>
+            <label class="toggle-item cortex-toggle has-tooltip" data-tooltip="Enables 3-Gate Verification, Trust Scoring, and automatic ACRP self-healing. Turn OFF to run raw Baseline AI.">
+                <input type="checkbox" id="enableCortex" checked />
+                <span>Trust &amp; ACRP Runtime</span>
+                <span class="info-dot">?</span>
+            </label>
+            <label class="toggle-item fault-toggle has-tooltip" data-tooltip="Intentionally injects a security flaw or hallucination mid-pipeline so you can watch Cortex catch and self-heal it live.">
+                <input type="checkbox" id="simulateFault" />
+                <span>Chaos Fault Injection</span>
+                <span class="info-dot">?</span>
+            </label>
+        </div>
+    </header>
+
+    <section class="prompt-bar">
+        <div class="input-row">
+            <input type="text" id="promptInput" placeholder="Ask any question or engineering task (e.g., Python code, cybersecurity analysis, financial logic, system architecture)..." />
+            <button type="button" id="runBtn">Run Mission</button>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <!-- LEFT PANEL: SEQUENTIAL LIVE DAG & ACRP -->
+        <section class="panel panel-dag">
+            <div class="panel-header">
+                <h2>1. Cognitive Execution DAG</h2>
+                <span id="missionStatus" class="status-pill pending">IDLE</span>
+            </div>
+            <div class="dag-container" id="dagContainer">
+                <div class="dag-node accent-cyan" id="node_1">
+                    <div class="node-top">
+                        <span class="node-title"><span class="step-icon">1</span> Node 1: Intent &amp; Planning</span>
+                        <span class="node-badge pending">PENDING</span>
+                    </div>
+                    <p class="node-sub">Goal decomposition &amp; constraint mapping</p>
+                </div>
+                <div class="dag-arrow" id="arrow_1">↓</div>
+                <div class="dag-node accent-violet" id="node_2">
+                    <div class="node-top">
+                        <span class="node-title"><span class="step-icon">2</span> Node 2: Core Reasoning</span>
+                        <span class="node-badge pending">PENDING</span>
+                    </div>
+                    <p class="node-sub">Execution + Verification + ACRP self-healing</p>
+                </div>
+                <div class="dag-arrow" id="arrow_2">↓</div>
+                <div class="dag-node accent-amber" id="node_3">
+                    <div class="node-top">
+                        <span class="node-title"><span class="step-icon">3</span> Node 3: Evidence Verification</span>
+                        <span class="node-badge pending">PENDING</span>
+                    </div>
+                    <p class="node-sub">Sandbox tests or independent consistency audit</p>
+                </div>
+                <div class="dag-arrow" id="arrow_3">↓</div>
+                <div class="dag-node accent-emerald" id="node_4">
+                    <div class="node-top">
+                        <span class="node-title"><span class="step-icon">4</span> Node 4: Verified Synthesis</span>
+                        <span class="node-badge pending">PENDING</span>
+                    </div>
+                    <p class="node-sub">Final output delivery &amp; memory consolidation</p>
+                </div>
+            </div>
+
+            <div class="sub-box">
+                <h3 class="h-amber">ACRP Recovery Trace</h3>
+                <div id="acrpLog" class="log-box">Ready. Enable Chaos Fault Injection to test stage-level ACRP recovery on demand.</div>
+            </div>
+        </section>
+
+        <!-- CENTER PANEL: OUTPUT ARTIFACTS -->
+        <section class="panel panel-code">
+            <div class="panel-header">
+                <h2>2. Runtime Output</h2>
+                <div class="tabs">
+                    <button type="button" class="tab-btn active has-tooltip" data-tab="explain" data-tooltip="The final verified answer or explanation delivered to the user.">Verified Response</button>
+                    <button type="button" class="tab-btn has-tooltip" data-tab="code" data-tooltip="Clean, AST-verified Python code generated for coding missions.">Python Code</button>
+                    <button type="button" class="tab-btn has-tooltip" data-tab="tests" data-tooltip="Auto-generated pytest unit tests used to verify code edge cases.">Pytest Suite</button>
+                    <button type="button" class="tab-btn has-tooltip" data-tab="pytestOut" data-tooltip="Raw proof from the isolated pytest sandbox or independent reasoning auditor.">Verification Evidence</button>
+                </div>
+            </div>
+            <div class="artifact-meta">
+                <span id="metaMissionId">Mission: —</span>
+                <span id="metaLatency">Latency: —</span>
+                <button type="button" id="copyBtn" class="small-btn">Copy</button>
+            </div>
+            <pre id="artifactViewer" class="code-viewer">// Cortex Cognitive Runtime Ready. Enter any engineering, analytical, or general question above.</pre>
+        </section>
+
+        <!-- RIGHT PANEL: TRUST, MEMORY & AUDIT -->
+        <section class="panel panel-trust">
+            <div class="panel-header">
+                <h2>3. Trust, Memory &amp; Audit</h2>
+                <span id="trustVerdict" class="status-pill pending">NO DATA</span>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-score-row">
+                    <span class="trust-label">Overall Trust Score</span>
+                    <span id="trustScoreValue" class="trust-number">0.00</span>
+                </div>
+                <div class="progress-track">
+                    <div id="trustBar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <p id="trustReason" class="trust-reason">Waiting for verification evidence...</p>
+
+                <div class="gates-grid">
+                    <div class="gate-box g-cyan">
+                        <span class="gate-name">Policy / AST (30%)</span>
+                        <span id="gateAst" class="gate-val">—</span>
+                    </div>
+                    <div class="gate-box g-violet">
+                        <span class="gate-name">Evidence / Tests (50%)</span>
+                        <span id="gateTests" class="gate-val">—</span>
+                    </div>
+                    <div class="gate-box g-emerald">
+                        <span class="gate-name">Constraints (20%)</span>
+                        <span id="gateConstraints" class="gate-val">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-box">
+                <h3 class="h-cyan">Cognitive Memory &amp; RAG</h3>
+                <ul id="memoryHits" class="memory-list">
+                    <li class="muted">Memory &amp; knowledge retrieval logs appear here.</li>
+                </ul>
+            </div>
+
+            <div class="sub-box">
+                <h3 class="h-violet">SHA-256 Audit Chain</h3>
+                <div id="auditList" class="audit-list">
+                    <div class="muted">Cryptographic audit hashes appear here after execution.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js?v=4"></script>
+</body>
+</html>

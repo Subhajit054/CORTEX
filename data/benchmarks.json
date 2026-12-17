@@ -1,0 +1,52 @@
+[
+  {
+    "id": "T01",
+    "category": "Finance",
+    "prompt": "Write a secure Python function process_bank_transfer(balance, amount) with overdraft protection, negative amount checks, and None handling."
+  },
+  {
+    "id": "T02",
+    "category": "Security",
+    "prompt": "Write a Python function validate_password(password) that enforces at least 8 characters, uppercase, lowercase, digit, and special character, handling None safely."
+  },
+  {
+    "id": "T03",
+    "category": "Math/Safety",
+    "prompt": "Write a Python function safe_divide_list(numbers, divisor) that divides each number safely, handling empty lists, None, and division by zero."
+  },
+  {
+    "id": "T04",
+    "category": "Finance",
+    "prompt": "Write a Python function calculate_compound_interest(principal, rate, years) that validates non-negative inputs and returns the rounded final amount."
+  },
+  {
+    "id": "T05",
+    "category": "Data Validation",
+    "prompt": "Write a Python function sanitize_username(username) that strips whitespace, allows only alphanumeric and underscore characters, enforces length 3 to 20, and handles None."
+  },
+  {
+    "id": "T06",
+    "category": "Algorithms",
+    "prompt": "Write a Python function binary_search_safe(sorted_list, target) that returns the index or -1, handling empty lists and None safely."
+  },
+  {
+    "id": "T07",
+    "category": "Data Processing",
+    "prompt": "Write a Python function merge_sorted_unique(list_a, list_b) that merges two lists into a sorted list without duplicates, handling None inputs."
+  },
+  {
+    "id": "T08",
+    "category": "Security",
+    "prompt": "Write a Python function mask_credit_card(card_number) that masks all digits except the last 4, handling invalid lengths and non-digit characters safely."
+  },
+  {
+    "id": "T09",
+    "category": "Analytics",
+    "prompt": "Write a Python function compute_moving_average(values, window) that calculates moving averages and raises ValueError for invalid window sizes or empty inputs."
+  },
+  {
+    "id": "T10",
+    "category": "Scheduling",
+    "prompt": "Write a Python function has_time_overlap(start1, end1, start2, end2) that checks if two time intervals overlap and validates that start <= end."
+  }
+]
