@@ -6,7 +6,7 @@ import httpx
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from google.genai.errors import ClientError
+from google.genai.errors import APIError
 
 load_dotenv()
 
@@ -65,13 +65,14 @@ class ModelAdapter:
                     ),
                 )
                 return (response.text or "").strip()
-            except ClientError as e:
-                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                    wait_sec = 18 * attempt
-                    print(f"   [Rate Limit 429] Free tier limit hit. Waiting {wait_sec}s before retry {attempt}/{max_attempts}...")
-                    time.sleep(wait_sec)
-                else:
-                    raise
+            except APIError as e:
+                 err_str = str(e)
+                 if any(code in err_str for code in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")):
+                     wait_sec = 5 * attempt if "503" in err_str else 18 * attempt
+                     print(f"   [Transient API Error] Retrying in {wait_sec}s (attempt {attempt}/{max_attempts})...")
+                     time.sleep(wait_sec)
+                 else:
+                     raise
         raise RuntimeError("Gemini API failed after repeated 429 rate-limit retries.")
 
     def _call_ollama(self, prompt: str, system_role: str, temperature: float) -> str:
